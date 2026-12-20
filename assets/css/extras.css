@@ -1,0 +1,165 @@
+/* =================================================================
+   extras.css — 组件补充（图标、归档、标签、过渡、状态）
+   ================================================================= */
+
+/* ---------------- 图标 ---------------- */
+.i {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  overflow: visible;
+}
+
+/* 让波纹、点击层正常裁切 */
+.tab,
+.chip,
+.iconbtn,
+.socials a { position: relative; overflow: hidden; }
+
+/* ---------------- 文章页补充 ---------------- */
+.article__head { max-width: 1000px; }
+.article__title { max-width: 860px; }
+.article__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--s4);
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid color-mix(in oklab, var(--c-outline-var) 45%, transparent);
+}
+
+@media (hover: none) {
+  .codeblock__copy { opacity: 0.75; }
+}
+.article__tags .chip {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  background: var(--c-c-low);
+}
+.article__tags .chip:hover {
+  background: var(--c-secondary-container);
+  color: var(--c-on-secondary-container);
+}
+
+.prose > p:first-child {
+  font-size: 1.06em;
+  color: var(--c-on-surface);
+}
+
+/* ---------------- 归档 ---------------- */
+.archive {
+  max-width: 1000px;
+  margin: var(--s7) auto 0;
+}
+
+.yeargroup + .yeargroup { margin-top: var(--s7); }
+
+.yeargroup__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding-bottom: 10px;
+}
+.yeargroup__head span {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--c-on-surface);
+}
+.yeargroup__head i {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in oklab, var(--c-outline-var) 60%, transparent);
+}
+.yeargroup__head b {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--c-outline);
+}
+
+.arcrow {
+  display: grid;
+  border-bottom: 1px solid color-mix(in oklab, var(--c-outline-var) 28%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--c-outline-var) 28%, transparent);
+  grid-template-columns: 56px minmax(0, 1fr) auto 64px;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 12px;
+  margin-inline: -12px;
+  border-radius: var(--r-md);
+  transition: background var(--dur-2) var(--ease-emph);
+}
+.arcrow:hover { background: var(--c-c-low); }
+.arcrow time {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--c-outline);
+  letter-spacing: 0.04em;
+}
+.arcrow__t {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--c-on-surface);
+  transition: color var(--dur-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arcrow:hover .arcrow__t { color: var(--c-primary); }
+.arcrow__c {
+  font-size: 11.5px;
+  color: var(--c-on-surface-var);
+  background: var(--c-c-container);
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+}
+.arcrow__m {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--c-outline);
+  text-align: right;
+}
+
+/* ---------------- 主色圆环动画 ---------------- */
+html.vt-theme::view-transition-old(root),
+html.vt-theme::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.vt-theme::view-transition-new(root) { z-index: 2; }
+html.vt-theme::view-transition-old(root) { z-index: 1; }
+
+/* 主题切换时避免身上带过渡导致的拖影 */
+html.vt-theme * { transition: none !important; }
+
+/* ---------------- 详情微调 ---------------- */
+.post__title a { color: inherit; }
+.post--hero .post__badges { transform: translateZ(0); }
+
+.banner__title,
+.banner__tagline { will-change: transform; }
+
+/* 语言标记在代码块左上角，复制按钮右上角，两者不打架 */
+.codeblock[data-lang=""]::before { content: "code"; }
+
+/* 搜索框在窄屏上的内边距 */
+@media (max-width: 560px) {
+  .searchbox__field { padding: 14px 16px; }
+  .arcrow { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; }
+  .arcrow__m { display: none; }
+  .article__tags { margin-top: 14px; }
+}
+
+/* 首页 feed 里的首个卡片在窄屏上不要太高 */
+@media (max-width: 400px) {
+  .post--hero .post__title { font-size: 20px; }
+}

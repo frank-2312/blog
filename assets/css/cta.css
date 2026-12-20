@@ -1,0 +1,158 @@
+/* =================================================================
+   cta.css — BUILD 手风琴 CTA
+   6 层同一字形，靠「底色描边」啃出层间缝隙；
+   舞台整体由大变小，中间的 I 是按钮，滚下去落成 CONTACT US
+   ================================================================= */
+
+.home-cta {
+  position: relative;
+  height: 220vh;
+  background: var(--c-surface);
+}
+
+/* 顶栏是 sticky 的 64px，舞台贴在它下面 */
+.cta-sticky {
+  position: sticky;
+  top: 64px;
+  height: calc(100svh - 64px);
+  overflow: hidden;
+}
+
+.cta-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* 舞台：SVG 与按钮共用一套坐标（viewBox 1811 × 493） */
+.cta-stage {
+  position: relative;
+  width: min(57.4vw, 900px);
+  aspect-ratio: 1811 / 493;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.cta-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--c-on-surface);
+}
+
+/* 每层带一圈底色描边：把后面一层的墨啃掉一条，
+   层与层之间于是留下缝；字腔里的杂线也一并清干净 */
+.halo {
+  stroke: var(--c-surface);
+  stroke-width: 80;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+/* 会变成 CONTACT US 的那个 I */
+.i-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-on-surface);
+  color: var(--c-surface);
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: default;
+  pointer-events: none;
+  will-change: left, top, width, height;
+}
+
+.i-btn:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 3px;
+}
+
+.i-btn__text {
+  opacity: 0;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+}
+
+/* 按钮落定后，下面露出 QQ */
+/* 按钮落定后，下面列出联系方式（不跳转，纯展示） */
+.cta-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  font: 500 12px / 1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.04em;
+  color: var(--c-on-surface-var);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.cta-info b {
+  color: var(--c-on-surface);
+  font-weight: 500;
+}
+
+/* GitHub 那一行是链接，QQ 不是 */
+.cta-info a {
+  color: var(--c-on-surface);
+  text-decoration: none;
+  pointer-events: auto;
+  border-bottom: 1px solid color-mix(in oklab, var(--c-on-surface) 28%, transparent);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.cta-info a:hover {
+  color: var(--c-primary);
+  border-bottom-color: var(--c-primary);
+}
+
+.cta-hint {
+  position: absolute;
+  left: 50%;
+  top: 12vh;
+  transform: translateX(-50%);
+  z-index: 3;
+  font: 600 11px / 1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.24em;
+  color: var(--c-outline);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .cta-hint { top: 96px; }
+}
+
+@media (max-width: 767px) {
+  .cta-stage { width: 60vw; }
+}
+
+@media (max-width: 560px) {
+  .cta-hint { font-size: 10px; letter-spacing: 0.16em; }
+}
+
+/* 减弱动效：不放 320vh 的滚动舞台，直接把终态摆一次 */
+@media (prefers-reduced-motion: reduce) {
+  .home-cta { height: auto; }
+  .cta-sticky {
+    position: relative;
+    top: 0;
+    height: min(78vh, 640px);
+    overflow: hidden;
+  }
+  .cta-stage { width: min(46vw, 760px); }
+  .cta-hint { top: 7vh; }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>在这里写字</title>
+<meta name="description" content="技术、生活、影视，以及一些还没想清楚的事。" />
+<meta name="theme-color" content="#15111a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b69cd6'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff' opacity='.85'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/tokens.css" />
+<link rel="stylesheet" href="assets/css/app.css?v=2" />
+<link rel="stylesheet" href="assets/css/extras.css" />
+<link rel="stylesheet" href="assets/css/theme-burn.css?v=1" />
+<link rel="stylesheet" href="assets/css/cta.css?v=5" />
+<link rel="stylesheet" href="assets/css/wake.css?v=2" />
+<script src="assets/js/palette.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "dark", seed = "#b69cd6";
+    try {
+      theme = localStorage.getItem("nb-theme") || "dark";
+      seed = localStorage.getItem("nb-seed") || "#b69cd6";
+    } catch (e) {}
+    root.dataset.theme = theme;
+    try { Palette.apply(seed, theme); } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- 图标 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.2 12 3l9 7.2V20a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 20z"/><path d="M9.5 21.8v-7h5v7"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="4.2" rx="1.4"/><path d="M5 7.7v11.4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.7"/><path d="M10 12h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.7-.7 1.7-1.6 0-.9-.7-1.5-.7-2.3 0-.8.7-1.4 1.6-1.4H16a5 5 0 0 0 5-5c0-4.3-4-7.7-9-7.7z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15.2" cy="8.2" r="1.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.4A8.6 8.6 0 1 1 9.6 3.4a7 7 0 0 0 11 11z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.2M12 19.4v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.3 1.1 2.9.9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1 .8-.2 1.7-.3 2.5-.3.9 0 1.7.1 2.5.3 1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 2v2.9c0 .3.2.6.7.5 4-1.4 6.8-5.2 6.8-9.7C22 6.6 17.5 2 12 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="m4.2 7.2 7.8 6 7.8-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-upright" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.6"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.4V12l3.1 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2a2 2 0 0 1-.6-1.4V4.8a2 2 0 0 1 2-2H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.6A2.6 2.6 0 0 1 5.6 5h3.1a2 2 0 0 1 1.5.7l1.1 1.3H18.4A2.6 2.6 0 0 1 21 9.6v7.8a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 17.4z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.6h6l-1 5.6 4 4.2H6l4-4.2z"/><path d="M12 13.4V21"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.2l1.7 5.1 5.1 1.7-5.1 1.7L12 16.8l-1.7-5.1L5.2 10l5.1-1.7z"/><path d="M18.4 15.6l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+
+  <!-- BUILD 原始字形：六层手风琴共用这一份（字母 I 已被挖掉，由按钮顶替）
+       用 <g> 而不是 <symbol>：symbol 会套一层独立视口，把描边溢出部分裁掉 -->
+  <g id="buildGlyph" fill-rule="evenodd">
+      <path d="M84.1471 261.866V411.984H232.919C286.773 411.984 313.7 386.628 313.7 335.915C313.7 286.549 286.773 261.866 232.919 261.866H84.1471ZM0 480.648V0H233.592C278.022 0 312.803 10.0977 337.935 30.293C363.515 50.4883 376.306 80.108 376.306 119.152C376.306 167.621 353.418 201.729 307.642 221.475V222.821C367.779 235.836 397.847 277.124 397.847 346.686C397.847 386.628 383.935 418.267 356.11 441.604C325.144 467.633 280.041 480.648 220.802 480.648H0ZM84.1471 68.664V201.28H221.475C242.119 201.28 258.949 195.446 271.963 183.777C285.427 172.109 292.159 155.728 292.159 134.635C292.159 90.6544 268.597 68.664 221.475 68.664H84.1471Z"/>
+      <path d="M434.94 307.642V0H519.087V280.041C519.087 323.574 524.249 354.764 534.571 373.613C551.176 404.13 583.712 419.389 632.181 419.389C680.65 419.389 713.187 404.13 729.792 373.613C740.114 354.764 745.275 323.574 745.275 280.041V0H829.422V307.642C829.422 367.779 811.471 414.004 775.568 446.316C741.011 476.833 693.216 492.092 632.181 492.092C571.146 492.092 523.575 476.833 489.468 446.316C453.116 414.004 434.94 367.779 434.94 307.642Z"/>
+      <path d="M1046.18 480.648V0H1130.33V407.945H1374.69V480.648H1046.18Z"/>
+      <path d="M1483.22 68.664V411.984H1566.02C1627.06 411.984 1670.37 395.379 1695.95 362.169C1716.14 335.242 1726.24 294.627 1726.24 240.324C1726.24 186.021 1716.14 145.406 1695.95 118.479C1670.37 85.269 1627.06 68.664 1566.02 68.664H1483.22ZM1399.08 480.648V0H1598.34C1668.8 0 1722.65 23.5612 1759.9 70.6835C1793.56 112.869 1810.39 169.416 1810.39 240.324C1810.39 311.232 1793.56 367.779 1759.9 409.965C1722.65 457.087 1668.8 480.648 1598.34 480.648H1399.08Z"/>
+  </g>
+</svg>
+
+<header class="appbar" id="appbar">
+  <div class="appbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__dot"></span>
+      <span class="brand__name" data-site-title>在这里写字</span>
+    </a>
+
+    <nav class="tabbar" aria-label="主导航">
+      <a class="tab is-active" href="index.html"><svg class="i"><use href="#i-home"/></svg><span>首页</span></a>
+      <a class="tab" href="posts.html"><svg class="i"><use href="#i-archive"/></svg><span>归档</span></a>
+      <a class="tab" href="about.html"><svg class="i"><use href="#i-file"/></svg><span>关于</span></a>
+    </nav>
+
+    <div class="appbar__actions">
+      <button class="iconbtn" id="searchBtn" aria-label="搜索文章">
+        <svg class="i"><use href="#i-search"/></svg>
+      </button>
+      <button class="iconbtn" id="paletteBtn" aria-label="切换配色" aria-expanded="false">
+        <svg class="i"><use href="#i-palette"/></svg>
+      </button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换明暗">
+        <svg class="i" id="themeIcon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ BUILD（首屏） ============ -->
+<section class="home-cta" id="buildCta" aria-label="联系我">
+  <div class="cta-sticky">
+    <div class="cta-wrapper" id="ctaWrapper"></div>
+    <span class="cta-hint" aria-hidden="true">SCROLL TO BUILD — AND TO REACH ME</span>
+  </div>
+</section>
+
+<section class="banner">
+  <div class="banner__mesh"></div>
+  <span class="orb orb--a"></span>
+  <span class="orb orb--b"></span>
+  <span class="orb orb--c"></span>
+  <div class="banner__grain"></div>
+  <div class="banner__fade"></div>
+  <div class="banner__in">
+    <h1 class="banner__title" data-site-title>在这里写字</h1>
+    <p class="banner__tagline" data-site-tagline>技术、生活、影视，以及一些还没想清楚的事。</p>
+  </div>
+</section>
+
+<div class="page">
+  <aside class="side side--left">
+    <div class="card profile">
+      <div class="profile__avatar" id="avatar">F</div>
+      <h2 class="profile__name" data-site-author>Frank</h2>
+      <p class="profile__bio" data-site-bio></p>
+      <div class="socials" id="socials"></div>
+    </div>
+
+    <div class="card card--cats">
+      <div class="card__head">
+        <span class="card__title"><svg class="i"><use href="#i-folder"/></svg>分类</span>
+      </div>
+      <nav class="catlist" id="catList"></nav>
+    </div>
+  </aside>
+
+  <div class="deco">
+    <div class="wake__stage" id="wakeStage" role="img" aria-label="一个由墨点组成的立方体，指针划过时字符被唤醒">
+      <canvas id="wakeCanvas" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <aside class="side side--right">
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title"><svg class="i"><use href="#i-spark"/></svg>统计</span>
+        <span class="card__sub" id="buildDate"></span>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title"><svg class="i"><use href="#i-tag"/></svg>标签</span>
+      </div>
+      <div class="tagcloud" id="tagCloud"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <span class="card__title"><svg class="i"><use href="#i-file"/></svg>关于本站</span>
+      </div>
+      <p style="font-size:12.5px;line-height:1.8;color:var(--c-on-surface-var)" data-site-note></p>
+    </div>
+  </aside>
+</div>
+
+<footer class="footer">
+  <span>© <span id="year">2026</span> <span data-site-author>Frank</span></span>
+  <span>手写静态站 · 无框架 · 无追踪</span>
+</footer>
+
+<nav class="bottombar" aria-label="移动导航">
+  <a class="tab is-active" href="index.html"><svg class="i"><use href="#i-home"/></svg><span>首页</span></a>
+  <a class="tab" href="posts.html"><svg class="i"><use href="#i-archive"/></svg><span>归档</span></a>
+  <a class="tab" href="about.html"><svg class="i"><use href="#i-file"/></svg><span>关于</span></a>
+</nav>
+
+<!-- 搜索 -->
+<div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="搜索">
+  <div class="searchbox">
+    <div class="searchbox__field">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input type="search" id="searchInput" placeholder="搜索标题、摘要、标签…" autocomplete="off" />
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="searchbox__results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- 配色面板 -->
+<div class="popover" id="palettePanel" role="dialog" aria-label="配色">
+  <div class="popover__label">配色</div>
+  <div class="swatches" id="swatches"></div>
+  <div class="popover__row">
+    <span>外观</span>
+    <div class="segmented" id="segmented">
+      <button data-mode="dark" aria-label="深色"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button data-mode="light" aria-label="浅色"><svg class="i"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/data/posts.js"></script>
+<script src="assets/js/theme-burn.js?v=1"></script>
+<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/cta.js?v=5"></script>
+<script src="assets/js/wake.js?v=2"></script>
+</body>
+</html>

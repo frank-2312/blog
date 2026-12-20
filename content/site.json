@@ -1,0 +1,12 @@
+{
+  "title": "在这里写字",
+  "tagline": "技术、生活、影视，以及一些还没想清楚的事。",
+  "author": "Frank",
+  "avatar": "assets/img/avatar.jpg",
+  "bio": "白天写代码，晚上写点别的。这里放长一点的东西：读源码时的困惑、看完一部片子后的余味，还有一些不好意思当面说的话。",
+  "social": [
+    { "icon": "github", "label": "GitHub", "url": "https://github.com/frank-2312" },
+    { "icon": "mail", "label": "Email", "url": "mailto:you@example.com" }
+  ],
+  "aboutNote": "内容用 Markdown 写在 content/posts/ 里，node build.mjs 编译成数据。前台没有框架、没有数据库、没有追踪脚本。"
+}

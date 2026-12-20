@@ -1,0 +1,147 @@
+/* =================================================================
+   tokens.css — 设计令牌
+   语义色由 palette.js 生成（此处是默认种子 #b69cd6 的静态快照，
+   保证 JS 未执行时也不会闪一下白屏）
+   ================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- 表面 ---- */
+  --c-surface: oklch(0.15 0.0165 304.8);
+  --c-surface-dim: oklch(0.124 0.0165 304.8);
+  --c-surface-bright: oklch(0.3 0.0165 304.8);
+  --c-c-lowest: oklch(0.112 0.0148 304.8);
+  --c-c-low: oklch(0.2 0.019 304.8);
+  --c-c-container: oklch(0.232 0.0198 304.8);
+  --c-c-high: oklch(0.265 0.0206 304.8);
+  --c-c-highest: oklch(0.3 0.0214 304.8);
+
+  /* ---- 前景 ---- */
+  --c-on-surface: oklch(0.95 0.0148 304.8);
+  --c-on-surface-var: oklch(0.79 0.0429 304.8);
+  --c-outline: oklch(0.61 0.0461 304.8);
+  --c-outline-var: oklch(0.365 0.0429 304.8);
+
+  /* ---- 强调 ---- */
+  --c-primary: oklch(0.825 0.1232 304.8);
+  --c-on-primary: oklch(0.22 0.0739 304.8);
+  --c-primary-container: oklch(0.365 0.117 304.8);
+  --c-on-primary-container: oklch(0.935 0.0468 304.8);
+  --c-secondary: oklch(0.8 0.0554 304.8);
+  --c-on-secondary: oklch(0.22 0.0431 304.8);
+  --c-secondary-container: oklch(0.325 0.0616 304.8);
+  --c-on-secondary-container: oklch(0.925 0.0394 304.8);
+  --c-tertiary: oklch(0.845 0.0924 2.8);
+  --c-on-tertiary: oklch(0.22 0.0431 2.8);
+  --c-tertiary-container: oklch(0.345 0.0887 2.8);
+  --c-on-tertiary-container: oklch(0.93 0.0394 2.8);
+  --c-inverse-surface: oklch(0.925 0.0132 304.8);
+  --c-inverse-on-surface: oklch(0.2 0.0198 304.8);
+  --c-scrim: oklch(0.02 0.0066 304.8);
+
+  --seed-hue: 305;
+
+  /* ---- 圆角（M3 Expressive：圆得更大胆） ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-2xl: 36px;
+  --r-full: 999px;
+
+  /* ---- 间距（4px 基数） ---- */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --s9: 56px;
+  --s10: 72px;
+  --s11: 104px;
+
+  /* ---- 字体 ---- */
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", system-ui, sans-serif;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 17px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+  --fs-3xl: clamp(30px, 4.4vw, 46px);
+
+  --lh-tight: 1.35;
+  --lh-body: 1.75;
+
+  /* ---- 布局 ---- */
+  --page: 1400px;
+  --pad: clamp(16px, 3vw, 28px);
+  --col-l: 262px;
+  --col-r: 296px;
+  --gap: 20px;
+
+  /* ---- 阴影（暗色下靠表面分层，阴影只做很轻的托底） ---- */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 10px -4px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.32), 0 14px 40px -14px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.35), 0 32px 70px -24px rgba(0, 0, 0, 0.75);
+
+  /* ---- 动效 ---- */
+  --ease-emph: cubic-bezier(0.2, 0, 0, 1);      /* M3 emphasized */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 140ms;
+  --dur-2: 260ms;
+  --dur-3: 460ms;
+
+  --ring: 0 0 0 3px color-mix(in oklab, var(--c-primary) 45%, transparent);
+}
+
+/* 浅色快照 */
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* ---- 表面 ---- */
+  --c-surface: oklch(0.988 0.0115 304.8);
+  --c-surface-dim: oklch(0.905 0.0165 304.8);
+  --c-surface-bright: oklch(1 0.0066 304.8);
+  --c-c-lowest: oklch(1 0.0033 304.8);
+  --c-c-low: oklch(0.968 0.0148 304.8);
+  --c-c-container: oklch(0.948 0.0173 304.8);
+  --c-c-high: oklch(0.928 0.0181 304.8);
+  --c-c-highest: oklch(0.902 0.019 304.8);
+
+  /* ---- 前景 ---- */
+  --c-on-surface: oklch(0.225 0.0297 304.8);
+  --c-on-surface-var: oklch(0.455 0.0461 304.8);
+  --c-outline: oklch(0.525 0.0429 304.8);
+  --c-outline-var: oklch(0.868 0.033 304.8);
+
+  /* ---- 强调 ---- */
+  --c-primary: oklch(0.485 0.1232 304.8);
+  --c-on-primary: oklch(0.99 0.0188 304.8);
+  --c-primary-container: oklch(0.918 0.0517 304.8);
+  --c-on-primary-container: oklch(0.3 0.0985 304.8);
+  --c-secondary: oklch(0.5 0.0517 304.8);
+  --c-on-secondary: oklch(0.99 0.0188 304.8);
+  --c-secondary-container: oklch(0.93 0.0394 304.8);
+  --c-on-secondary-container: oklch(0.32 0.0887 304.8);
+  --c-tertiary: oklch(0.5 0.0887 2.8);
+  --c-on-tertiary: oklch(0.99 0.0188 2.8);
+  --c-tertiary-container: oklch(0.925 0.0443 2.8);
+  --c-on-tertiary-container: oklch(0.31 0.0862 2.8);
+  --c-inverse-surface: oklch(0.24 0.0165 304.8);
+  --c-inverse-on-surface: oklch(0.955 0.0099 304.8);
+  --c-scrim: oklch(0.1 0.0066 304.8);
+
+  --shadow-1: 0 1px 2px rgba(31, 22, 40, 0.06), 0 2px 10px -4px rgba(31, 22, 40, 0.1);
+  --shadow-2: 0 2px 8px rgba(31, 22, 40, 0.07), 0 14px 40px -14px rgba(31, 22, 40, 0.16);
+  --shadow-3: 0 8px 24px rgba(31, 22, 40, 0.1), 0 32px 70px -24px rgba(31, 22, 40, 0.22);
+}
